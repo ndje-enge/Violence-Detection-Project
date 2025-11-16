@@ -2,22 +2,6 @@
 
 This project combines optical flow algorithms with deep learning for video analysis and violence detection. It includes a from-scratch implementation of the Lucas-Kanade optical flow method and a 3D CNN fusion model that processes both RGB frames and optical flow data for violence detection in video sequences.
 
-## Table of Contents
-- [Overview](#overview)
-- [Project Components](#project-components)
-- [Features](#features)
-- [Model Architecture](#model-architecture)
-- [Results](#results)
-- [Installation](#installation)
-- [Usage](#usage)
-- [Requirements](#requirements)
-
-## Overview
-
-The project is divided into three main components:
-1. **Optical Flow Implementation**: Custom implementation of Lucas-Kanade algorithm with Harris corner detection
-2. **Model Training**: 3D CNN fusion model training for violence detection
-3. **Visualization**: Real-time violence detection with confidence scores visualization
 
 ## Project Components
 
@@ -39,21 +23,6 @@ Training pipeline for the 3D CNN fusion model that combines RGB and optical flow
 - Real-time violence detection on video sequences
 - Probability visualization using bar chart race
 - Frame-by-frame analysis with confidence scores
-
-## Features
-
-### Optical Flow
-- Custom Harris corner detection without using built-in functions
-- Lucas-Kanade sparse optical flow implementation
-- Motion vector visualization
-- Video output generation with optical flow overlays
-
-### Violence Detection Model
-- Two-stream 3D CNN architecture (RGB + Optical Flow)
-- Fusion mechanism for combining spatial and temporal features
-- Uniform temporal sampling (64 frames)
-- Real-time inference on video sequences
-- Softmax probability outputs for binary classification
 
 ## Model Architecture
 
@@ -87,6 +56,11 @@ The model employs a two-stream architecture that processes RGB and optical flow 
 ## 📊 Results
 
 
+### Demo: Real-time Violence Detection
+Visualization of the model's real-time violence detection with confidence scores:
+
+![Violence Detection Demo](Visualizations/Video%20Test.gif)
+
 ### Loss Curve
 Training and validation loss progression during model training:
 
@@ -100,26 +74,11 @@ Model performance evaluation using ROC-AUC metric:
 The model demonstrates strong performance in distinguishing between violent and non-violent video sequences.
 
 
-### Demo: Real-time Violence Detection
-Visualization of the model's real-time violence detection with confidence scores:
-
-![Violence Detection Demo](Visualizations/Video%20Test.gif)
-
 
 ### Required Libraries
 ```bash
 pip install opencv-python numpy matplotlib torch torchvision bar-chart-race pandas
 ```
-
-
-## Requirements
-
-- **OpenCV**: Video processing and optical flow computation
-- **NumPy**: Numerical operations
-- **Matplotlib**: Visualization
-- **PyTorch**: Deep learning framework
-- **bar-chart-race**: Dynamic probability visualization
-- **Pandas**: Data manipulation
 
 ## Technical Details
 
@@ -140,6 +99,6 @@ pip install opencv-python numpy matplotlib torch torchvision bar-chart-race pand
 - **Dropout**: 0.2
 - **Output**: Softmax probabilities for 2 classes
 
-## 👥 Authors
+--
 
 This project was developed as part of a Computer Vision academic assignment.
